@@ -1,0 +1,117 @@
+<div class="register-page">
+  <div class="register-card">
+
+    <h2>Create Account</h2>
+    <p class="subtitle">Fill in your details to register</p>
+
+    @if (errorMessage) {
+      <div class="error-alert">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <p>First Name</p>
+        <input
+          type="text"
+          formControlName="firstName"
+          placeholder="Enter first name"
+        />
+
+        @if (firstName.invalid && firstName.touched) {
+          @if (firstName.errors?.['required']) {
+            <span class="error-msg">First name is required</span>
+          }
+          @if (firstName.errors?.['minlength']) {
+            <span class="error-msg">Minimum 2 characters</span>
+          }
+        }
+      </div>
+
+      <div class="form-group">
+        <p>Last Name</p>
+        <input
+          type="text"
+          formControlName="lastName"
+          placeholder="Enter last name"
+        />
+
+        @if (lastName.invalid && lastName.touched) {
+          @if (lastName.errors?.['required']) {
+            <span class="error-msg">Last name is required</span>
+          }
+          @if (lastName.errors?.['minlength']) {
+            <span class="error-msg">Minimum 1 characters</span>
+          }
+        }
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <p>Email</p>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="you@gmail.com"
+        />
+
+        @if (email.invalid && email.touched) {
+          @if (email.errors?.['required']) {
+            <span class="error-msg">Email is required</span>
+          }
+          @if (email.errors?.['email']) {
+            <span class="error-msg">Enter a valid email</span>
+          }
+        }
+      </div>
+
+      <div class="form-group">
+        <p>Password</p>
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="Enter password"
+        />
+
+        @if (password.invalid && password.touched) {
+          @if (password.errors?.['required']) {
+            <span class="error-msg">Password is required</span>
+          }
+          @if (password.errors?.['minlength']) {
+            <span class="error-msg">Minimum 8 characters</span>
+          }
+        }
+      </div>
+
+      <div class="form-group">
+        <p>Confirm Password</p>
+        <input
+          type="password"
+          formControlName="confirmPassword"
+          placeholder="Confirm password"/>
+
+        @if (confirmPassword.invalid && confirmPassword.touched) {
+          @if (confirmPassword.errors?.['required']) {
+            <span class="error-msg">Confirm Password is required</span>
+          }
+          @if (confirmPassword.errors?.['mismatch']) {
+            <span class="error-msg">Passwords do not match</span>
+          }
+        }
+      </div>
+
+      <button type="submit" class="btn-register">
+        Create Account
+      </button>
+
+    </form>
+
+    <p class="bottom-link">
+      Already have an account?
+      <a routerLink="/login">Login here</a>
+    </p>
+
+  </div>
+</div>

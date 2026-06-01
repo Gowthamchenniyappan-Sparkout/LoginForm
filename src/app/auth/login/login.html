@@ -1,0 +1,61 @@
+<div class="login-page">
+  <div class="login-card">
+
+    <h2>Sign In</h2>
+    <p class="subtitle">Enter your details to login</p>
+
+    @if (errorMessage) {
+      <div class="error-alert">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <p>Email</p>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="you@example.com"/>
+
+        @if (email.invalid && email.touched) {
+          @if (email.errors?.['required']) {
+            <span class="error-msg">Email is required</span>
+          }
+          @if (email.errors?.['email']) {
+            <span class="error-msg">Enter a valid email</span>
+          }
+        }
+      </div>
+
+      <div class="form-group">
+        <p>Password</p>
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="Enter password"
+        />
+        @if (password.invalid && password.touched) {
+          @if (password.errors?.['required']) {
+            <p class="error-msg">Password is required</p>
+          }
+          @if (password.errors?.['minlength']) {
+            <p class="error-msg">Minimum 6 characters</p>
+          }
+        }
+      </div>
+
+      <button type="submit" class="btn-login">
+        Sign In
+      </button>
+
+    </form>
+
+    <p class="bottom-link">
+      Don't have an account?
+      <a routerLink="/register">Register here</a>
+    </p>
+
+  </div>
+</div>
